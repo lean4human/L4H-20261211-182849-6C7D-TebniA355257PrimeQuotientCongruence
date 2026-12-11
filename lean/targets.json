@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-182849-6C7D-TebniA355257PrimeQuotientCongruence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Define\n$$\nA(n,k)=k!\\,[x^k]\\left(\\frac{\\log\\!\\left(\\frac{1-x}{1-2x}\\right)}{(1-x)^n}\\right).\n$$\nFor every even natural number $n$ and every prime $p$, prove that there is an integer $q$ such that\n$$\nq=\\frac{A(n,p)}{p-1},\\qquad q\\equiv 1\\pmod p.\n$$",
+          "title": "Tebni’s prime quotient congruence conjecture for OEIS A355257",
+          "value": "The conjecture asserts both that the quotient is integral and that its residue modulo the prime is one. The coefficient definition and the even-row condition determine the exact scope of the claim."
+        },
+        "zh": {
+          "statement": "定义\n$$\nA(n,k)=k!\\,[x^k]\\left(\\frac{\\log\\!\\left(\\frac{1-x}{1-2x}\\right)}{(1-x)^n}\\right)\n$$\n证明对每个偶数 $n\\in\\mathbb{N}$ 和每个素数 $p$，都存在整数 $q$，使得\n$$\nq=\\frac{A(n,p)}{p-1},\\qquad q\\equiv 1\\pmod p\n$$",
+          "title": "Tebni 的 OEIS A355257 素数商同余猜想",
+          "value": "猜想同时断言商为整数，并且该整数模相应素数的余数为一。系数定义与偶数行条件确定了命题的适用范围。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mélika Tebni"
+        ],
+        "locator": "OEIS A355257. Name for the coefficient definition and the final conjecture in Mélika Tebni’s July 4, 2022 contribution to the comments.",
+        "path": "README.md",
+        "prior_credit": "Peter Luschny and Mélika Tebni authored the OEIS entry. Mélika Tebni posed the prime quotient conjecture in her July fourth contribution. Trureturing supplied the subsequent Lean proof.",
+        "revision": "950d155ec93af6c4003e087a841e967201f03fb8",
+        "sha256": "4d052a9ab12b6bd9c912cace114441698d07d6c2ade550fa751eac317d8ee561"
+      },
+      "state": "preparing",
+      "target_digest": "8f38fffb1b9f88df2f021a0008027cf0f34865aa91ab798552386c751d4111ac"
+    }
+  }
 }
