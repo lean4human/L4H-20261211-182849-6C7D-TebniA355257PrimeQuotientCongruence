@@ -1,0 +1,61 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "In row zero the power factor is one. At column zero the logarithm has zero constant coefficient, so coefficient extraction is meaningful there as well.",
+      "clause": "coefficient-definition",
+      "conclusion": "The two arguments of the coefficient function denote the row and the column in that order. The logarithm encloses the ratio with numerator one minus the variable and denominator one minus twice the variable.",
+      "definitions": "The degree of extraction is the column index. The column factorial scales the coefficient of the formal logarithm multiplied by the inverse of the row power of one minus the series variable.",
+      "dependencies": "The formal series variable, multiplication, inversion, formal logarithm and coefficient map are available through Mathlib, and the target defines its own array function.",
+      "hypotheses": "The rule defines the array on its natural indices. Primality and evenness are used later to select the pairs addressed by the conjecture.",
+      "nonvacuity": "Both inverted series have constant coefficient one, and the ratio inside the formal logarithm also has constant coefficient one.",
+      "quantifiers": "The coefficient rule takes a natural row index and a natural column index and yields a rational value for each pair.",
+      "scope_and_credit": "The coefficient expression comes from the Name of the OEIS entry authored by Peter Luschny and Mélika Tebni. The entry illustrates its application beyond the triangular listing in its Example section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The Name describes a triangular listing, and the Example section displays columns beyond that listing from row zero onward. The Comments apply the expression at prime columns on every even row.",
+      "clause": "formal-series-and-index-domain",
+      "conclusion": "The array definition provides a rational coefficient for each admissible pair, including pairs where the prime column exceeds the row index.",
+      "definitions": "The variable and logarithm are formal rational power series, and each factorial-scaled coefficient is formed in the rational numbers.",
+      "dependencies": "Mathlib provides natural indices and the rational power series operations. The target uses the same formula for the entries displayed in the source examples.",
+      "hypotheses": "The treatment of the indices permits all even natural rows and all prime natural columns. The conjecture imposes evenness and primality on the selected pair.",
+      "nonvacuity": "Row zero and prime column two satisfy both conditions. The Example section gives three as the coefficient at this pair, where the prime minus one is one.",
+      "quantifiers": "The coefficient function accepts all natural row and column indices. The subsequent universal assertion includes zero as a row and two as a prime column.",
+      "scope_and_credit": "The rational formal series interpretation follows the coefficient extraction in the OEIS Name and the series expansion in its Maple section. The restriction to even rows and prime columns comes from Tebni’s Comments conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is an even natural row, and two is a prime column. The displayed source conjecture gives both without exceptions.",
+      "clause": "even-row-prime-column",
+      "conclusion": "The conclusion introduces an integer for each pair satisfying the hypotheses. It is the integer required by the quotient equality and the congruence in the following display.",
+      "definitions": "The natural primality predicate applies to the column, the evenness predicate applies to the row, and the array is evaluated at that row and prime column.",
+      "dependencies": "Mathlib supplies natural-number primality, evenness and the integer type. The implications in the target express the hypotheses directly.",
+      "hypotheses": "The only pairwise hypotheses are that the column is prime and that the row is even. The natural-number binders give the index domain.",
+      "nonvacuity": "The hypotheses hold simultaneously for zero as the row and two as the column. Primality also ensures a positive modulus and a nonzero quotient denominator.",
+      "quantifiers": "For every pair of natural numbers, the two implications require prime column and even row before asserting the existence of an integer witness for the pair.",
+      "scope_and_credit": "This universal scope follows the last conjecture in the contribution explicitly signed by Mélika Tebni on July 4, 2022, in the Comments of OEIS A355257.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At prime two the divisor is one and the residue condition says the resulting integer is odd. At row zero the same equality and congruence use the coefficient of the logarithm itself.",
+      "clause": "integer-quotient-and-residue",
+      "conclusion": "The first conjunct ensures that dividing the coefficient by the prime minus one gives exactly an integer. The second asserts that this integer is congruent to one modulo the prime.",
+      "definitions": "The witness is cast to the rationals for the quotient equality. The integer congruence has modulus given by the integer cast of the prime column.",
+      "dependencies": "Rational division, the integer cast into the rationals and integer modular equality are available in Mathlib. The upstream theorem supplies a proof of the complete conjunction.",
+      "hypotheses": "The prime and even row hypotheses govern both conjuncts. The prime is at least two, so subtracting one gives a nonzero rational divisor.",
+      "nonvacuity": "The equality and the congruence both apply at row zero and prime two, where the source gives coefficient three and hence the witness is three.",
+      "quantifiers": "Each prime column on each even natural row admits an integer witness. The two conjuncts refer to the same witness for that pair.",
+      "scope_and_credit": "The exact quotient congruence is Tebni’s OEIS conjecture. Trureturing’s fixed prime quotient result proves both integrality and the residue assertion for the same domain.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "7a1601c409a4e1698b3fa2e6c375e1392630588f5e016ecbc0df7ecd5a443b4c",
+  "repository": "lean4human/L4H-20261211-182849-6C7D-TebniA355257PrimeQuotientCongruence",
+  "reviewer_operation": "site-review-97RXRiSXrV_A9kgQL-YcB0p5VsPWm7vJsA-aF5lLXrY",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS Name, the full final conjecture in Tebni’s dated Comments and the examples beyond the triangular listing determine the coefficient, index domains, hypotheses and complete conclusion. The four frozen clauses account for the rational formal series definition, the range of indices including row zero and prime two, the universal even-row and prime-column hypotheses, and both conjuncts of the conclusion for the same integer witness.",
+  "source_digest": "4d052a9ab12b6bd9c912cace114441698d07d6c2ade550fa751eac317d8ee561",
+  "target_id": "proposition"
+}
