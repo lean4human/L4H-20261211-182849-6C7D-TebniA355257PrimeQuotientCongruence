@@ -24,6 +24,30 @@
           "value": "猜想同时断言商为整数，并且该整数模相应素数的余数为一。系数定义与偶数行条件确定了命题的适用范围。"
         }
       },
+      "review": {
+        "boundary_cases": "The source examples display the same coefficient rule beyond the triangular listing, including row zero. Prime two is permitted and gives divisor one.",
+        "correspondence": {
+          "conclusion": "An integer witness equals the rational quotient by the prime minus one and is congruent to one modulo that same prime.",
+          "correspondence": "The formula, quantifiers and both parts of the integer witness agree across the original source, the bilingual publication text and the frozen Lean target.",
+          "definitions": "The target takes the formal logarithm of the given rational power series ratio and extracts the specified degree after multiplication by the inverse row power. It then scales the coefficient by the column factorial.",
+          "hypotheses": "The row and the column are natural numbers. The column must be prime and the row even, as in the original Comments.",
+          "reviewer": "site-review-97RXRiSXrV_A9kgQL-YcB0p5VsPWm7vJsA-aF5lLXrY",
+          "scope": "The triangular bound in the Name describes the listing. The Example and Maple sections use the coefficient rule off the triangle, in line with the unrestricted even-row statement in the Comments.",
+          "source_statement": "The Name defines the factorial-scaled logarithmic coefficient. The final conjecture in Tebni’s July 4, 2022 contribution to the Comments asserts the quotient congruence for prime columns and even rows."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines its own coefficient function. The separately cited Trureturing prime quotient theorem proves the proposition after unfolding its matching definitions.",
+        "domains": "Natural numbers index the array, the generating series and quotient use rational coefficients, and modular equality is asserted for an integer witness with a positive integer modulus.",
+        "evidence": {
+          "audit_sha256": "7241a78a123434996b1e74e3ac7bf6409dfaee0cd41c49f8ee11c67239929874",
+          "owner_pull_request": 1,
+          "proposal_sha256": "7a1601c409a4e1698b3fa2e6c375e1392630588f5e016ecbc0df7ecd5a443b4c"
+        },
+        "nonvacuity": "Row zero and prime two satisfy the hypotheses simultaneously. The source’s row zero has value three in column two, giving an integer quotient that is congruent to one modulo two.",
+        "preparer": "site-publication-950d155ec93af6c4003e087a841e967201f03fb8",
+        "reviewer": "site-review-97RXRiSXrV_A9kgQL-YcB0p5VsPWm7vJsA-aF5lLXrY",
+        "source_sha256": "4d052a9ab12b6bd9c912cace114441698d07d6c2ade550fa751eac317d8ee561",
+        "target_digest": "8f38fffb1b9f88df2f021a0008027cf0f34865aa91ab798552386c751d4111ac"
+      },
       "source": {
         "authors": [
           "Mélika Tebni"
@@ -34,7 +58,7 @@
         "revision": "950d155ec93af6c4003e087a841e967201f03fb8",
         "sha256": "4d052a9ab12b6bd9c912cace114441698d07d6c2ade550fa751eac317d8ee561"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8f38fffb1b9f88df2f021a0008027cf0f34865aa91ab798552386c751d4111ac"
     }
   }

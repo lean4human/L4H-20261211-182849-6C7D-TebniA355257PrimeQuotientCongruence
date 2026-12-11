@@ -1,0 +1,93 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Define\n$$\nA(n,k)=k!\\,[x^k]\\left(\\frac{\\log\\!\\left(\\frac{1-x}{1-2x}\\right)}{(1-x)^n}\\right).\n$$",
+      "id": "coefficient-definition",
+      "lean_fragment": "  let x : PowerSeries ℚ := PowerSeries.X\n  let logSeries := PowerSeries.logOf ((1 - x) * (1 - 2 * x)⁻¹)\n  let a (n k : ℕ) : ℚ :=\n    (k.factorial : ℚ) * PowerSeries.coeff k (logSeries * ((1 - x) ^ n)⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Take coefficients in $\\mathbb{Q}[[x]]$ using the formal logarithm. Use the formula at all natural row and column indices, including row $n=0$. The conjecture includes $p=2$.",
+      "id": "formal-series-and-index-domain",
+      "lean_fragment": "  let x : PowerSeries ℚ := PowerSeries.X\n  let logSeries := PowerSeries.logOf ((1 - x) * (1 - 2 * x)⁻¹)\n  let a (n k : ℕ) : ℚ :=\n    (k.factorial : ℚ) * PowerSeries.coeff k (logSeries * ((1 - x) ^ n)⁻¹)\n  ∀ n p : ℕ, p.Prime → Even n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For every even natural number $n$ and every prime $p$, prove that there is an integer $q$ such that",
+      "id": "even-row-prime-column",
+      "lean_fragment": "  ∀ n p : ℕ, p.Prime → Even n →\n    ∃ q : ℤ, (q : ℚ) = a n p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nq=\\frac{A(n,p)}{p-1},\\qquad q\\equiv 1\\pmod p.\n$$",
+      "id": "integer-quotient-and-residue",
+      "lean_fragment": "∃ q : ℤ, (q : ℚ) = a n p / ((p : ℚ) - 1) ∧ Int.ModEq (p : ℤ) q 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-950d155ec93af6c4003e087a841e967201f03fb8",
+  "reading": {
+    "en": {
+      "contribution": "The statement makes the two parts of the conjecture explicit. The coefficient divided by one less than the prime must be an integer, and that integer must be congruent to one modulo the prime.",
+      "credit": "Peter Luschny and Mélika Tebni authored the OEIS entry. Mélika Tebni proposed this conjecture in her contribution dated July 4, 2022. Trureturing supplied the subsequent Lean proof.",
+      "motivation": "The conjecture asks how the coefficients of a formal logarithmic series behave in prime columns of the array. The even row condition determines where the quotient assertion applies.",
+      "statement": "Define\n$$\nA(n,k)=k!\\,[x^k]\\left(\\frac{\\log\\!\\left(\\frac{1-x}{1-2x}\\right)}{(1-x)^n}\\right).\n$$\nFor every even natural number $n$ and every prime $p$, prove that there is an integer $q$ such that\n$$\nq=\\frac{A(n,p)}{p-1},\\qquad q\\equiv 1\\pmod p.\n$$",
+      "title": "Tebni’s prime quotient congruence conjecture for OEIS A355257"
+    },
+    "zh": {
+      "contribution": "题面明确写出猜想的两个要求。先将相应的素数减一，再用数组系数除以所得的差。这个商是整数，并且模该素数同余于一。",
+      "credit": "Peter Luschny 与 Mélika Tebni 共同编写了该数列条目。Mélika Tebni 在二零二二年七月四日的补充评论中提出这条猜想。Trureturing 随后给出 Lean 证明。",
+      "motivation": "这条猜想研究形式对数幂级数所定义的数组在素数列的算术性质。偶数行条件确定了素数商结论的适用范围。",
+      "statement": "定义\n$$\nA(n,k)=k!\\,[x^k]\\left(\\frac{\\log\\!\\left(\\frac{1-x}{1-2x}\\right)}{(1-x)^n}\\right)\n$$\n证明对每个偶数 $n\\in\\mathbb{N}$ 和每个素数 $p$，都存在整数 $q$，使得\n$$\nq=\\frac{A(n,p)}{p-1},\\qquad q\\equiv 1\\pmod p\n$$",
+      "title": "Tebni 的 OEIS A355257 素数商同余猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-182849-6C7D-TebniA355257PrimeQuotientCongruence",
+  "review_scope": {
+    "boundary_cases": "The source examples display the same coefficient rule beyond the triangular listing, including row zero. Prime two is permitted and gives divisor one.",
+    "correspondence": {
+      "conclusion": "An integer witness equals the rational quotient by the prime minus one and is congruent to one modulo that same prime.",
+      "correspondence": "The formula, quantifiers and both parts of the integer witness agree across the original source, the bilingual publication text and the frozen Lean target.",
+      "definitions": "The target takes the formal logarithm of the given rational power series ratio and extracts the specified degree after multiplication by the inverse row power. It then scales the coefficient by the column factorial.",
+      "hypotheses": "The row and the column are natural numbers. The column must be prime and the row even, as in the original Comments.",
+      "reviewer": "site-review-97RXRiSXrV_A9kgQL-YcB0p5VsPWm7vJsA-aF5lLXrY",
+      "scope": "The triangular bound in the Name describes the listing. The Example and Maple sections use the coefficient rule off the triangle, in line with the unrestricted even-row statement in the Comments.",
+      "source_statement": "The Name defines the factorial-scaled logarithmic coefficient. The final conjecture in Tebni’s July 4, 2022 contribution to the Comments asserts the quotient congruence for prime columns and even rows."
+    },
+    "dependencies": "The frozen target imports Mathlib and defines its own coefficient function. The separately cited Trureturing prime quotient theorem proves the proposition after unfolding its matching definitions.",
+    "domains": "Natural numbers index the array, the generating series and quotient use rational coefficients, and modular equality is asserted for an integer witness with a positive integer modulus.",
+    "nonvacuity": "Row zero and prime two satisfy the hypotheses simultaneously. The source’s row zero has value three in column two, giving an integer quotient that is congruent to one modulo two.",
+    "preparer": "site-publication-950d155ec93af6c4003e087a841e967201f03fb8",
+    "reviewer": "site-review-97RXRiSXrV_A9kgQL-YcB0p5VsPWm7vJsA-aF5lLXrY",
+    "source_sha256": "4d052a9ab12b6bd9c912cace114441698d07d6c2ade550fa751eac317d8ee561",
+    "target_digest": "8f38fffb1b9f88df2f021a0008027cf0f34865aa91ab798552386c751d4111ac"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mélika Tebni"
+    ],
+    "locator": "OEIS A355257. Name for the coefficient definition and the final conjecture in Mélika Tebni’s July 4, 2022 contribution to the comments.",
+    "path": "README.md",
+    "prior_credit": "Peter Luschny and Mélika Tebni authored the OEIS entry. Mélika Tebni posed the prime quotient conjecture in her July fourth contribution. Trureturing supplied the subsequent Lean proof.",
+    "revision": "950d155ec93af6c4003e087a841e967201f03fb8",
+    "sha256": "4d052a9ab12b6bd9c912cace114441698d07d6c2ade550fa751eac317d8ee561"
+  },
+  "source_digest": "4d052a9ab12b6bd9c912cace114441698d07d6c2ade550fa751eac317d8ee561",
+  "sources": {
+    "README.md": {
+      "sha256": "4d052a9ab12b6bd9c912cace114441698d07d6c2ade550fa751eac317d8ee561"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let x : PowerSeries ℚ := PowerSeries.X\n  let logSeries := PowerSeries.logOf ((1 - x) * (1 - 2 * x)⁻¹)\n  let a (n k : ℕ) : ℚ :=\n    (k.factorial : ℚ) * PowerSeries.coeff k (logSeries * ((1 - x) ^ n)⁻¹)\n  ∀ n p : ℕ, p.Prime → Even n →\n    ∃ q : ℤ, (q : ℚ) = a n p / ((p : ℚ) - 1) ∧ Int.ModEq (p : ℤ) q 1\n",
+    "state": "preparing",
+    "target_digest": "8f38fffb1b9f88df2f021a0008027cf0f34865aa91ab798552386c751d4111ac"
+  },
+  "target_id": "proposition"
+}
